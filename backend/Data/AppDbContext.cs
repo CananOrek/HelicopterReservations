@@ -26,10 +26,10 @@ public class AppDbContext : DbContext
     base.OnModelCreating(modelBuilder);
 
     modelBuilder.Entity<BookingSeat>()
-        .ToTable("BookingSeats", tb => tb.HasTrigger("TR_BookingSeats"));
+        .ToTable("BookingSeats", tb => tb.HasTrigger("TR_CheckSeatAvailability"));
 
     modelBuilder.Entity<Payment>()
-        .ToTable("Payments", tb => tb.HasTrigger("TR_Payments"));
+        .ToTable("Payments", tb => tb.HasTrigger("TR_PaymentCompleted"));
 
     modelBuilder.Entity<Booking>()
         .ToTable("Bookings", tb => tb.HasTrigger("TR_Bookings"));
