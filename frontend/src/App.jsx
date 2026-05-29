@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { authService } from "./api/authService";
 import { flightService } from "./api/flightService";
 import { locationService } from "./api/locationService";
@@ -250,6 +250,8 @@ export default function AeroReserve() {
 
             if (loggedInUser.role === "Admin") {
                 setCurrentPage("admin-page");
+                const allBookings = await bookingService.getAll();
+                setBookings(getArray(allBookings).map(normalizeBooking));
             } else {
                 setCurrentPage("search-page");
                 const myBookings = await bookingService.getMyBookings();

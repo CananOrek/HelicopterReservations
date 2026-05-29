@@ -1,6 +1,11 @@
 import api from "./client";
 
 export const bookingService = {
+  getAll: async () => {
+    const response = await api.get("/booking");
+    return response.data;
+  },
+
   getMyBookings: async () => {
     const response = await api.get("/booking/my-bookings");
     return response.data;
